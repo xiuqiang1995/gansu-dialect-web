@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 甘肃话转换器（规则引擎版）
 
-## Getting Started
+一个纯规则替换的“西北土味 + 网络梗感”中文转换器 Web 页面。
 
-First, run the development server:
+技术栈：Next.js + TypeScript + App Router（`/app`）+ pnpm。
+
+## 本地运行
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+打开 `http://localhost:3000`。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 验收样例（精确到标点）
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+输入：
 
-## Learn More
+```
+风起云涌，麦门永存，雨后春笋，运用自如，冰墩墩，滚滚红尘，不孕不育
+```
 
-To learn more about Next.js, take a look at the following resources:
+输出必须精确等于：
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+风起泳涌，麦门永存，雨后春怂，泳用自如，冰东东，拱拱红尘，不泳不育。
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 门禁脚本
 
-## Deploy on Vercel
+```bash
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm e2e
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### e2e 说明
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+首次运行 Playwright 需要安装浏览器（只需一次）：
+
+```bash
+pnpm exec playwright install chromium
+```
+
+`pnpm e2e` 会先 `pnpm build`，再启动 Next.js（端口 `3100`，可在 `playwright.config.ts` 改），最后跑 Playwright 测试。
+
+## 目录速览
+
+- 页面：`src/app/page.tsx`
+- UI 交互：`src/app/_components/Converter.tsx`
+- 规则与引擎：`src/lib/gansu/*`
+- 单元测试：`src/lib/gansu/convert.test.ts`
+- e2e：`e2e/converter.spec.ts`
+
+## 构建与启动（生产）
+
+```bash
+pnpm build
+pnpm start
+```
